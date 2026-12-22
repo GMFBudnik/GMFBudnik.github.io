@@ -502,8 +502,10 @@ const texts=[...document.querySelectorAll('h1,h2,h3,p,dt,dd,li,nav a,.btn,button
   .filter(e=>!e.matches('#lang,#msg,#res,#mail,#cs,#ca,[data-keep]')).map(e=>[e,key(e.innerHTML)]);
 const attrs=[...document.querySelectorAll('[aria-label],img[alt]')].map(e=>{const a=e.alt?'alt':'aria-label';return[e,a,e.getAttribute(a)]});
 const dl=window.dataLayer;
+// O GTM guarda o último valor de cada chave: sem limpar, um evento herdaria parâmetros do anterior
+const clean=Object.fromEntries(['section','link','cta','state','method','file_name','language'].map(k=>[k,undefined]));
 const track=(event,params={},text)=>{
-  dl.push({event,...params});
+  dl.push({...clean,event,...params});
   const li=document.createElement('li'),b=document.createElement('b');
   b.textContent=event;
   li.append(b,' '+(text??Object.entries(params).map(([k,v])=>k+': '+v).join(', ')));
