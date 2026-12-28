@@ -91,7 +91,7 @@ nav a{flex:none;font-size:15px;text-decoration:none;line-height:44px}nav a:hover
 .flow>div{position:relative;padding:0 0 26px 30px}.flow>div:last-child{padding-bottom:20px}
 .flow>div::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border:2px solid #7d8289;border-radius:50%}
 .flow>div:not(:last-child)::after{content:"↓";position:absolute;left:0;top:22px;bottom:0;width:13px;display:grid;place-items:center;color:#9a9ea5;font-size:18px}
-.flow code{display:block;font:500 15px/1.5 ui-monospace,Consolas,monospace;margin-bottom:8px}
+.flow code{display:block;font:500 15px/1.5 ui-monospace,Consolas,monospace}.ev{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-bottom:8px}.ev small{color:#b9bdc3;font-size:15px}
 .flow .on::before{background:var(--or);border-color:var(--or)}.flow .on code{color:#ff7a3d}
 .live #res{color:#f4f5f6;font-weight:500;min-height:3.1em}
 #json{margin:0;height:290px;overflow:auto;background:#1b1d20;border-radius:4px;padding:16px;font:14px/1.5 ui-monospace,Consolas,monospace}
@@ -128,6 +128,8 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}footer .in{di
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .reach{display:flex;flex-wrap:wrap;gap:8px clamp(28px,5vw,64px);align-items:baseline}.reach a{text-decoration:none}.reach a:hover{text-decoration:underline}
 .reach .mail,.reach a{display:flex;align-items:center;gap:10px}.reach svg{width:1.15em;height:1.15em;flex:none}
+.evt{margin:clamp(40px,5vw,64px) 0 16px}.evs>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,11fr);gap:2px 32px;padding-block:12px;border-top:1px solid var(--line)}.evs code{font:500 15px/1.6 ui-monospace,Consolas,monospace}.evs dd{color:var(--mute)}
+@media(max-width:820px){.evs>div{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -201,10 +203,10 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}footer .in{di
       <input type="range" id="qty" min="1" max="16" value="12">
       <h3 id="flowt">Fluxo de pagamento</h3>
       <div class="flow" role="group" aria-labelledby="flowt">
-        <div data-ev="begin_checkout"><code>begin_checkout</code><button data-go>Início do checkout</button></div>
-        <div data-ev="add_shipping_info"><code>add_shipping_info</code><div class="seg" role="group" aria-label="Forma de entrega"><button data-go="padrao">Entrega padrão</button><button data-go="expressa">Expressa</button></div></div>
-        <div data-ev="add_payment_info"><code>add_payment_info</code><div class="seg" role="group" aria-label="Forma de pagamento"><button data-go="pix">Pix</button><button data-go="cartao_de_credito">Cartão</button><button data-go="boleto">Boleto</button></div></div>
-        <div data-ev="purchase"><code>purchase</code><button data-go>Finalizar pedido</button></div>
+        <div data-ev="begin_checkout"><div class="ev"><code>begin_checkout</code><small data-t>Cliente inicia a compra</small></div><button data-go>Início do checkout</button></div>
+        <div data-ev="add_shipping_info"><div class="ev"><code>add_shipping_info</code><small data-t>Cliente escolhe a entrega</small></div><div class="seg" role="group" aria-label="Forma de entrega"><button data-go="padrao">Entrega padrão</button><button data-go="expressa">Expressa</button></div></div>
+        <div data-ev="add_payment_info"><div class="ev"><code>add_payment_info</code><small data-t>Cliente escolhe o pagamento</small></div><div class="seg" role="group" aria-label="Forma de pagamento"><button data-go="pix">Pix</button><button data-go="cartao_de_credito">Cartão</button><button data-go="boleto">Boleto</button></div></div>
+        <div data-ev="purchase"><div class="ev"><code>purchase</code><small data-t>Cliente conclui o pedido</small></div><button data-go>Finalizar pedido</button></div>
       </div>
       <p id="res" role="status"></p>
     </div>
@@ -218,7 +220,26 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}footer .in{di
   </div>
 </div></section>
 
-<section class="band" id="ajuda"><div class="in">
+<section class="band" id="bastidores"><div class="in">
+  <div class="tools" style="margin-top:0">
+    <h2>O que foi usado neste site</h2>
+    <div><h3>Página</h3><p>Um único arquivo, sem framework, para abrir rápido.</p><ul><li>HTML, CSS e JavaScript</li><li>Fonte Geist, do Google Fonts</li><li>Português e inglês</li><li>Tema claro e escuro</li><li>Currículo em página e em PDF</li></ul></div>
+    <div><h3>Medição</h3><p>Mostra o que as pessoas procuram aqui.</p><ul><li>dataLayer próprio</li><li>Google Tag Manager (GTM Web)</li><li>Google Analytics 4 (GA4)</li><li>Eventos recomendados do GA4</li></ul></div>
+    <div><h3>Privacidade</h3><p>Sem aceite, o GTM e o GA4 nem são carregados.</p><ul><li>Consent Mode v2</li><li>Aviso de consentimento próprio</li><li>Escolha que pode ser mudada no rodapé</li></ul></div>
+    <div><h3>Construção e publicação</h3><p>O código fica público no GitHub.</p><ul><li>GitHub e GitHub Pages</li><li>Claude Code, IA que ajudou no código</li><li>MCP do GTM, para configurar as tags com IA</li></ul></div>
+  </div>
+  <h3 class="evt">O que cada evento conta</h3>
+  <dl class="evs">
+    <div><dt><code>page_view</code></dt><dd>A página foi aberta.</dd></div>
+    <div><dt><code>select_content</code></dt><dd>Clique no menu ou em um botão de contato, cases ou currículo.</dd></div>
+    <div><dt><code>generate_lead</code></dt><dd>Interesse em contato: LinkedIn, WhatsApp ou cópia do e-mail ou telefone.</dd></div>
+    <div><dt><code>file_download</code></dt><dd>Download do currículo em PDF.</dd></div>
+    <div><dt><code>language_change</code></dt><dd>Troca entre português e inglês.</dd></div>
+    <div><dt><code>demo_order</code></dt><dd>Pedido da simulação acima, com nome próprio para não virar receita falsa.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="ajuda" style="padding-top:0"><div class="in">
   <h2>Quando me chamar</h2>
   <div class="help">
     <div><h3>Os números não batem entre as ferramentas</h3><p>Investigo dataLayer, GTM e GA4 até a causa e especifico a correção para a Engenharia.</p></div>
@@ -324,6 +345,39 @@ const EN={
  "Telefone copiado": "Phone number copied",
  "Telefone selecionado": "Phone number selected",
  "Conversar no WhatsApp: +55 41 98460-5103": "Chat on WhatsApp: +55 41 98460-5103",
+ "O que foi usado neste site": "What this site is built with",
+ "O que cada evento conta": "What each event tells you",
+ "Página": "Page",
+ "Um único arquivo, sem framework, para abrir rápido.": "A single file, no framework, so it opens fast.",
+ "HTML, CSS e JavaScript": "HTML, CSS and JavaScript",
+ "Fonte Geist, do Google Fonts": "Geist typeface, from Google Fonts",
+ "Português e inglês": "Portuguese and English",
+ "Tema claro e escuro": "Light and dark theme",
+ "Currículo em página e em PDF": "Résumé as a page and as a PDF",
+ "Medição": "Measurement",
+ "Mostra o que as pessoas procuram aqui.": "Shows what people look for here.",
+ "dataLayer próprio": "Custom dataLayer",
+ "Google Tag Manager (GTM Web)": "Google Tag Manager (web GTM)",
+ "Eventos recomendados do GA4": "GA4 recommended events",
+ "Privacidade": "Privacy",
+ "Sem aceite, o GTM e o GA4 nem são carregados.": "Without consent, GTM and GA4 are not even loaded.",
+ "Aviso de consentimento próprio": "Custom consent notice",
+ "Escolha que pode ser mudada no rodapé": "Choice can be changed in the footer",
+ "Construção e publicação": "Build and hosting",
+ "O código fica público no GitHub.": "The code is public on GitHub.",
+ "GitHub e GitHub Pages": "GitHub and GitHub Pages",
+ "Claude Code, IA que ajudou no código": "Claude Code, AI that helped with the code",
+ "MCP do GTM, para configurar as tags com IA": "GTM MCP, to set up the tags with AI",
+ "A página foi aberta.": "The page was opened.",
+ "Clique no menu ou em um botão de contato, cases ou currículo.": "Click on the menu or on a contact, case studies or résumé button.",
+ "Interesse em contato: LinkedIn, WhatsApp ou cópia do e-mail ou telefone.": "Interest in getting in touch: LinkedIn, WhatsApp, or copying the email or phone number.",
+ "Download do currículo em PDF.": "Résumé PDF download.",
+ "Troca entre português e inglês.": "Switch between Portuguese and English.",
+ "Pedido da simulação acima, com nome próprio para não virar receita falsa.": "Order from the simulation above, with its own name so it never becomes false revenue.",
+ "Cliente inicia a compra": "Customer starts the purchase",
+ "Cliente escolhe a entrega": "Customer chooses shipping",
+ "Cliente escolhe o pagamento": "Customer chooses payment",
+ "Cliente conclui o pedido": "Customer completes the order",
  "Falar comigo": "Get in touch",
  "Ver os cases": "See case studies",
  "Ver currículo": "View résumé",
