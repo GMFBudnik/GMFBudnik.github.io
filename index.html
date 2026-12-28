@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Portfólio profissional de Gabriel Budnik, de Web Analytics e mensuração. Mostra resultados, cases, problemas que resolve, trajetória, ferramentas e contato, com um gráfico interativo de pedidos antes e depois da correção um simulador de checkout que gera eventos de dataLayer e um painel ao vivo dos eventos da própria página. Tem versão em português e inglês e uma página de currículo. Visual em cinza alumínio, preto e laranja. Também: site pessoal, currículo online, portfolio.">
 <meta name="description" content="Gabriel Budnik, Web Analytics e mensuração: GA4, GTM Web e Server-Side, BigQuery. Cases e resultados.">
 <meta property="og:title" content="Gabriel Budnik, Web Analytics e mensuração">
-<meta property="og:description" content="Encontrei 10 mil pedidos por mês que o analytics não via. Veja os cases e teste a demo.">
+<meta property="og:description" content="Encontrei 10 mil pedidos por mês que o analytics não via. Veja os cases e teste o dataLayer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gmfbudnik.github.io/">
 <meta property="og:image" content="https://gmfbudnik.github.io/capa.jpg">
@@ -50,7 +50,7 @@ nav a{flex:none;font-size:15px;text-decoration:none;line-height:44px}nav a:hover
 .top p{margin-top:18px;font-size:18px}
 .read{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:36px;padding-top:18px;border-top:2px solid var(--ink)}
 .read p{font-size:20px;line-height:1.35;font-weight:500;min-height:2.7em;flex:1 1 300px;max-width:46ch}
-.seg{display:flex}.seg button:first-child{border-radius:4px 0 0 4px}.seg button+button{border-radius:0 4px 4px 0;border-left:0}
+.seg{display:flex}.seg button:first-child{border-radius:4px 0 0 4px}.seg button+button{border-radius:0;border-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #stairs{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(3px,.8vw,10px);align-items:end;--c:clamp(12px,1.55vw,18px);margin-top:20px}
 #stairs li{text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
@@ -95,10 +95,12 @@ nav a{flex:none;font-size:15px;text-decoration:none;line-height:44px}nav a:hover
 .live label{display:block;margin-top:28px;font-weight:500;font-size:20px}
 .live input{width:100%;height:44px;margin:4px 0 14px;accent-color:var(--or)}
 .live .seg [aria-pressed=true]{background:#f4f5f6;color:#0c0d0e;border-color:#f4f5f6}
-#buy{background:var(--or);border-color:var(--or);color:#0c0d0e;margin-top:14px}
-.count{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-block:28px 16px}
-.count dd{font-size:clamp(44px,6vw,68px);line-height:1.1;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.count .miss dd{color:var(--or)}
+.live label+input+h3{margin:14px 0 18px}
+.flow>div{position:relative;padding:0 0 26px 30px}.flow>div:last-child{padding-bottom:20px}
+.flow>div::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border:2px solid #7d8289;border-radius:50%}
+.flow>div:not(:last-child)::after{content:"↓";position:absolute;left:0;top:22px;bottom:0;width:13px;display:grid;place-items:center;color:#9a9ea5;font-size:18px}
+.flow code{display:block;font:500 15px/1.5 ui-monospace,Consolas,monospace;margin-bottom:8px}
+.flow .on::before{background:var(--or);border-color:var(--or)}.flow .on code{color:#ff7a3d}
 .live #res{color:#f4f5f6;font-weight:500;min-height:3.1em}
 #json{margin:0;height:290px;overflow:auto;background:#1b1d20;border-radius:4px;padding:16px;font:14px/1.5 ui-monospace,Consolas,monospace}
 .help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,6vw,88px)}
@@ -136,7 +138,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}footer .in{di
 </head>
 <body>
 <header><div class="in"><b>Gabriel Budnik</b>
-<nav aria-label="Seções"><a href="#resultados">Resultados</a><a href="#cases">Cases</a><a href="#demo">Demo</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></nav><button id="lang" lang="en">English</button></div></header>
+<nav aria-label="Seções"><a href="#resultados">Resultados</a><a href="#cases">Cases</a><a href="#datalayer">DataLayer</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></nav><button id="lang" lang="en">English</button></div></header>
 
 <main id="site">
 <section class="band hero" id="inicio"><div class="in">
@@ -203,21 +205,25 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}footer .in{di
   </article>
 </div></section>
 
-<section class="band deep" id="demo"><div class="in">
+<section class="band deep" id="datalayer"><div class="in">
   <h2>Teste você: faça um pedido e veja o dado nascer</h2>
   <div class="live">
     <div>
-      <p>Esta é uma simulação simplificada do caso do Magalu. Escolha o tamanho do carrinho, finalize o pedido e compare o que a loja vendeu com o que o analytics viu.</p>
+      <p>Simule uma compra de mercado. Escolha o tamanho do carrinho e clique nas etapas do fluxo. Cada uma envia ao dataLayer o evento recomendado do GA4.</p>
       <label for="qty"><span data-t>Itens no carrinho:</span> <output id="qo" for="qty">12</output></label>
       <input type="range" id="qty" min="1" max="16" value="12">
-      <div class="seg" role="group" aria-label="Versão do dataLayer"><button id="v0" aria-pressed="true">dataLayer com limite</button><button id="v1" aria-pressed="false">dataLayer corrigido</button></div>
-      <button id="buy">Finalizar pedido</button>
-      <dl class="count"><div><dt>Pedidos na loja</dt><dd id="cs">0</dd></div><div><dt>Pedidos no analytics</dt><dd id="ca">0</dd></div></dl>
-      <p id="res" role="status">Com o limite ligado, tente um carrinho de 9 itens ou mais.</p>
+      <h3 id="flowt">Fluxo de pagamento</h3>
+      <div class="flow" role="group" aria-labelledby="flowt">
+        <div data-ev="begin_checkout"><code>begin_checkout</code><button data-go>Início do checkout</button></div>
+        <div data-ev="add_shipping_info"><code>add_shipping_info</code><div class="seg" role="group" aria-label="Forma de entrega"><button data-go="padrao">Entrega padrão</button><button data-go="expressa">Expressa</button></div></div>
+        <div data-ev="add_payment_info"><code>add_payment_info</code><div class="seg" role="group" aria-label="Forma de pagamento"><button data-go="pix">Pix</button><button data-go="cartao_de_credito">Cartão</button><button data-go="boleto">Boleto</button></div></div>
+        <div data-ev="purchase"><code>purchase</code><button data-go>Finalizar pedido</button></div>
+      </div>
+      <p id="res" role="status"></p>
     </div>
     <div>
       <h3>Evento gerado</h3>
-      <pre id="json" tabindex="0">Finalize um pedido para ver o evento.</pre>
+      <pre id="json" tabindex="0">Clique em uma etapa para ver o evento.</pre>
       <h3>dataLayer desta página, ao vivo</h3>
       <p>Os cliques também viram eventos. Eles só vão para o meu GA4 se você aceitar a medição. O pedido da demo nunca é enviado como compra.</p>
       <ol id="log" tabindex="0" aria-label="Eventos registrados no dataLayer"></ol>
@@ -321,7 +327,7 @@ const $=i=>document.getElementById(i);
 const EN={
  "Resultados": "Results",
  "Cases": "Case studies",
- "Demo": "Demo",
+ "DataLayer": "DataLayer",
  "Trajetória": "Experience",
  "Contato": "Contact",
  "<b>Gabriel Budnik</b><br>Analista de Web Analytics e mensuração": "<b>Gabriel Budnik</b><br>Web Analytics and measurement analyst",
@@ -345,13 +351,18 @@ const EN={
  "Site": "Website",
  "Base de dados para o Marketing Mix Model": "Data foundation for the Marketing Mix Model",
  "Teste você: faça um pedido e veja o dado nascer": "Try it: place an order and watch the data appear",
- "Esta é uma simulação simplificada do caso do Magalu. Escolha o tamanho do carrinho, finalize o pedido e compare o que a loja vendeu com o que o analytics viu.": "This is a simplified simulation of the Magalu case. Choose a cart size, place the order and compare what the store sold with what analytics saw.",
+ "Simule uma compra de mercado. Escolha o tamanho do carrinho e clique nas etapas do fluxo. Cada uma envia ao dataLayer o evento recomendado do GA4.": "Simulate a grocery purchase. Choose the cart size and click the steps in the flow. Each one sends the GA4 recommended event to the dataLayer.",
  "Itens no carrinho:": "Items in cart:",
- "dataLayer com limite": "Limited dataLayer",
- "dataLayer corrigido": "Fixed dataLayer",
+ "Fluxo de pagamento": "Payment flow",
+ "Início do checkout": "Begin checkout",
+ "Forma de entrega": "Shipping method",
+ "Entrega padrão": "Standard shipping",
+ "Expressa": "Express",
+ "Forma de pagamento": "Payment method",
  "Finalizar pedido": "Place order",
- "Pedidos na loja": "Orders in store",
- "Pedidos no analytics": "Orders in analytics",
+ "Pix": "Pix",
+ "Cartão": "Card",
+ "Boleto": "Boleto",
  "Evento gerado": "Event generated",
  "dataLayer desta página, ao vivo": "This page’s dataLayer, live",
  "Os cliques também viram eventos. Eles só vão para o meu GA4 se você aceitar a medição. O pedido da demo nunca é enviado como compra.": "Clicks also become events. They only go to my GA4 if you accept measurement. The demo order is never sent as a purchase.",
@@ -417,16 +428,15 @@ const EN={
  "Português nativo, inglês intermediário": "Native Portuguese, intermediate English",
  "Depois da correção: carrinhos de qualquer tamanho são medidos.": "After the fix: carts of any size are measured.",
  "Antes da correção: a partir de 9 itens, o pedido sumia dos dados.": "Before the fix: from 9 items up, the order vanished from the data.",
- "Com o limite ligado, tente um carrinho de 9 itens ou mais.": "With the limit on, try a cart of 9 items or more.",
- "Sem limite: todos os itens vão no evento.": "No limit: every item goes into the event.",
- "Finalize um pedido para ver o evento.": "Place an order to see the event.",
- "// nenhum evento purchase\n// o pedido existe na loja, mas não nos dados": "// no purchase event\n// the order exists in the store, but not in the data",
+ "O fluxo começa em": "The flow starts at",
+ "Próximo no fluxo:": "Next in the flow:",
+ "Fim do fluxo.": "End of the flow.",
+ "Clique em uma etapa para ver o evento.": "Click a step to see the event.",
  "E-mail copiado": "Email copied",
  "E-mail selecionado": "Email selected",
  "Seções": "Sections",
  "Comparar antes e depois da correção": "Compare before and after the fix",
  "Pedidos de 1 a 16 itens; os de 9 ou mais não eram registrados antes da correção": "Orders of 1 to 16 items; those with 9 or more were not recorded before the fix",
- "Versão do dataLayer": "dataLayer version",
  "Eventos registrados no dataLayer": "Events recorded in the dataLayer",
  "Gabriel Budnik sorrindo, de óculos e camisa preta": "Gabriel Budnik smiling, wearing glasses and a black shirt",
  "Encontrei 10 mil pedidos por mês que o analytics não via": "I found 10,000 orders a month that analytics couldn’t see",
@@ -530,28 +540,27 @@ $('copy').onclick=async()=>{
 
 document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()=>select('cta',a.dataset.cta)));
 
-// Demo: com limite, o purchase de carrinhos com 9+ itens não chega ao dataLayer
-let limit=true,store=0,seenBy=0;
-const mode=on=>{limit=on;$('v0').setAttribute('aria-pressed',on);$('v1').setAttribute('aria-pressed',!on);$('res').textContent=T(on?'Com o limite ligado, tente um carrinho de 9 itens ou mais.':'Sem limite: todos os itens vão no evento.')};
-$('v0').onclick=()=>mode(true);$('v1').onclick=()=>mode(false);
-$('qty').oninput=()=>{$('qo').textContent=$('qty').value};
-$('buy').onclick=()=>{
-  const n=+$('qty').value;store++;
-  if(limit&&n>8){
-    $('json').textContent=T('// nenhum evento purchase\n// o pedido existe na loja, mas não nos dados');
-    $('res').textContent=lang==='en'?`Order of ${n} items sold and not measured.`:`Pedido de ${n} itens vendido e não medido.`;
-  }else{
-    seenBy++;
-    const items=Array.from({length:n},(_,i)=>({item_id:'SKU'+(i+1),item_category:'Mercado',price:10,quantity:1}));
-    const ecommerce={transaction_id:'DEMO-'+store,currency:'BRL',value:n*10,items};
-    dl.push({ecommerce:null});
-    track('purchase',{ecommerce},`transaction_id: DEMO-${store}, itens: ${n}`);
-    $('json').textContent=JSON.stringify({event:'purchase',ecommerce},null,2);
-    $('res').textContent=lang==='en'?`Order of ${n} ${n>1?'items':'item'} sold and measured.`:`Pedido de ${n} ${n>1?'itens':'item'} vendido e medido.`;
-  }
-  $('cs').textContent=store;$('ca').textContent=seenBy;
-  $('ca').parentNode.classList.toggle('miss',seenBy<store);
+// Compra simulada. O fluxo mostra a ordem dos eventos, mas cada etapa pode ser clicada livremente
+const flow=[...document.querySelectorAll('[data-ev]')];
+let at=-1,orders=0;
+const paint=()=>{
+  flow.forEach((r,i)=>r.classList.toggle('on',i===at));
+  const next=flow[at+1]?.dataset.ev;
+  $('res').textContent=at<0?T('O fluxo começa em')+' '+next+'.':next?T('Próximo no fluxo:')+' '+next+'.':T('Fim do fluxo.');
 };
+const extras={add_shipping_info:v=>({shipping_tier:v}),add_payment_info:v=>({payment_type:v}),purchase:()=>({transaction_id:'DEMO-'+ ++orders})};
+flow.forEach((r,i)=>r.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+  const event=r.dataset.ev,extra=extras[event]?.(b.dataset.go)??{},n=+$('qty').value;
+  const items=Array.from({length:n},(_,k)=>({item_id:'SKU'+(k+1),item_category:'Mercado',price:10,quantity:1}));
+  const ecommerce={...extra,currency:'BRL',value:n*10,items};
+  dl.push({ecommerce:null}); // limpa o ecommerce do evento anterior
+  track(event,{ecommerce},[...Object.entries(extra).map(([k,v])=>k+': '+v),'value: '+n*10,'items: '+n].join(', '));
+  $('json').textContent=JSON.stringify({event,ecommerce},null,2);
+  if(b.dataset.go)r.querySelectorAll('[data-go]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  at=i;paint();
+}));
+$('qty').oninput=()=>{$('qo').textContent=$('qty').value};
+paint();
 
 // Idioma e currículo. Links diretos: #en, #pt, #cv e #cv-en
 const setLang=l=>{
@@ -559,8 +568,8 @@ const setLang=l=>{
   texts.forEach(([e,k])=>e.innerHTML=T(k));attrs.forEach(([e,a,k])=>e.setAttribute(a,T(k)));
   $('lang').textContent=l==='en'?'Português':'English';$('lang').lang=l==='en'?'pt-BR':'en';
   $('pdf').href=l==='en'?'Gabriel-Budnik-CV-EN.pdf':'Gabriel-Budnik-CV.pdf';
-  show($('b1').getAttribute('aria-pressed')==='true');mode(limit);
-  if(!store)$('json').textContent=T('Finalize um pedido para ver o evento.');
+  show($('b1').getAttribute('aria-pressed')==='true');paint();
+  if(at<0)$('json').textContent=T('Clique em uma etapa para ver o evento.');
   try{localStorage.setItem('lang',l)}catch{}
 };
 const route=()=>{
