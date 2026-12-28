@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Gabriel Budnik</title>
-<meta name="claude:search" content="Portfólio profissional de Gabriel Budnik, de Web Analytics e mensuração. Mostra resultados, cases, problemas que resolve, trajetória, ferramentas e contato, com um gráfico interativo de pedidos antes e depois da correção um simulador de checkout que gera eventos de dataLayer e um painel ao vivo dos eventos da própria página. Tem versão em português e inglês e uma página de currículo. Visual em cinza alumínio, preto e laranja. Também: site pessoal, currículo online, portfolio.">
+<meta name="claude:search" content="Portfólio profissional de Gabriel Budnik, de Web Analytics e mensuração. Mostra resultados, cases, problemas que resolve, trajetória, ferramentas e contato, com um simulador de checkout que gera eventos de dataLayer e um painel ao vivo dos eventos da própria página. Tem versão em português e inglês e uma página de currículo. Visual em cinza alumínio, preto e laranja. Também: site pessoal, currículo online, portfolio.">
 <meta name="description" content="Gabriel Budnik, Web Analytics e mensuração: GA4, GTM Web e Server-Side, BigQuery. Cases e resultados.">
 <meta property="og:title" content="Gabriel Budnik, Web Analytics e mensuração">
 <meta property="og:description" content="Encontrei 10 mil pedidos por mês que o analytics não via. Veja os cases e teste o dataLayer.">
@@ -48,17 +48,9 @@ nav a{flex:none;font-size:15px;text-decoration:none;line-height:44px}nav a:hover
 .top{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,19vw,230px);gap:clamp(20px,5vw,72px);align-items:end}
 .top img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
 .top p{margin-top:18px;font-size:18px}
-.read{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:36px;padding-top:18px;border-top:2px solid var(--ink)}
-.read p{font-size:20px;line-height:1.35;font-weight:500;min-height:2.7em;flex:1 1 300px;max-width:46ch}
 .seg{display:flex}.seg button:first-child{border-radius:4px 0 0 4px}.seg button+button{border-radius:0;border-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#stairs{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(3px,.8vw,10px);align-items:end;--c:clamp(12px,1.55vw,18px);margin-top:20px}
-#stairs li{text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
-#stairs i{display:block;height:calc(var(--n)*var(--c));--k:var(--ink);background:repeating-linear-gradient(to top,var(--k) 0 calc(var(--c) - 3px),transparent 0 var(--c))}
-#stairs .big i{--k:var(--or)}
-#stairs.before .big i{background:none;border:1.5px dashed var(--mute)}
-#stairs span{display:block;border-top:1px solid var(--ink);margin-top:3px;padding-top:6px}
-.cap{margin-top:10px;font-size:14px;color:var(--mute);max-width:none}
+
 
 .deep{background:var(--deep);color:#f4f5f6}
 .finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(28px,6vw,88px)}
@@ -134,6 +126,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}footer .in{di
 .finds,.help,.case .nums{grid-template-columns:minmax(0,1fr)}.live .seg button{padding:0 11px;font-size:15px}
 .flow ol{grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:16px}.flow li:first-child{padding:0;margin-bottom:-12px}.flow li:nth-child(n+3)::before{content:"↓";left:14px;top:-23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.reach{display:flex;flex-wrap:wrap;gap:8px clamp(28px,5vw,64px);align-items:baseline}.reach a{text-decoration:none}.reach a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -145,18 +138,12 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}footer .in{di
   <div class="top">
     <div>
       <p class="who"><b>Gabriel Budnik</b><br>Analista de Web Analytics e mensuração</p>
-      <h1>Encontrei 10 mil pedidos por mês que o analytics não via</h1>
-      <p>Foi no Magalu, com 70 milhões de visitantes por mês. Há 4 anos cuido para que os dados de grandes operações digitais estejam completos e sirvam para decidir. Também atendi a Hering pela WPP e passei pela Uncover.</p>
+      <h1>4 anos cuidando dos dados de grandes operações digitais</h1>
+      <p>Implemento e audito a medição de ponta a ponta, do dataLayer ao dashboard, com GA4, GTM Web e Server-Side e BigQuery. Passei pela Uncover, pelo Magalu e pela i-Cherry/WPP, onde atendi a Hering.</p>
       <div class="acts"><a class="btn main" href="#contato" data-cta="contato">Falar comigo</a><a class="btn" href="#cases" data-cta="cases">Ver os cases</a><a class="btn" href="#cv" data-cta="cv">Ver currículo</a></div>
     </div>
     <img src="foto.jpg" width="640" height="800" alt="Gabriel Budnik sorrindo, de óculos e camisa preta">
   </div>
-  <div class="read">
-    <p id="msg" aria-live="polite">Depois da correção: carrinhos de qualquer tamanho são medidos.</p>
-    <div class="seg" role="group" aria-label="Comparar antes e depois da correção"><button id="b0" aria-pressed="false">Antes</button><button id="b1" aria-pressed="true">Depois</button></div>
-  </div>
-  <ol id="stairs" aria-label="Pedidos de 1 a 16 itens; os de 9 ou mais não eram registrados antes da correção"></ol>
-  <p class="cap">Itens no carrinho. De 9 itens em diante, o dataLayer descartava o pedido. A altura mostra o tamanho do carrinho, não o volume de pedidos.</p>
 </div></section>
 
 <section class="band deep" id="resultados"><div class="in">
@@ -260,7 +247,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}footer .in{di
 
 <section class="band end" id="contato"><div class="in">
   <h2>Seus números não batem? Vamos conversar</h2>
-  <p class="mail" id="mail">gabriel_mfbudnik@hotmail.com</p>
+  <div class="reach"><p class="mail" id="mail">gabriel_mfbudnik@hotmail.com</p><p class="mail" data-keep><a id="tel" href="tel:+5541984605103">+55 41 98460-5103</a></p></div>
   <div class="acts"><a class="btn main" id="linkedin" href="https://www.linkedin.com/in/gabrielbudnik/" target="_blank" rel="noopener">Ver LinkedIn</a><button id="copy">Copiar e-mail</button><a class="btn" href="#cv" data-cta="cv">Ver currículo</a></div>
 </div></section>
 </main>
@@ -269,7 +256,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}footer .in{di
   <div class="acts noprint"><a class="btn" href="#inicio">Voltar ao portfólio</a><a class="btn main" id="pdf" download hidden>Baixar PDF</a></div>
   <h1>Gabriel Budnik</h1>
   <p class="role">Analista de Web Analytics e mensuração</p>
-  <p class="mute" data-keep>Paraná, Brasil · gabriel_mfbudnik@hotmail.com · <a href="https://www.linkedin.com/in/gabrielbudnik/" target="_blank" rel="noopener">linkedin.com/in/gabrielbudnik</a></p>
+  <p class="mute" data-keep><span data-t>Brasil</span> · gabriel_mfbudnik@hotmail.com · <a href="https://www.linkedin.com/in/gabrielbudnik/" target="_blank" rel="noopener">linkedin.com/in/gabrielbudnik</a></p>
   <h2>Resumo</h2>
   <p>4 anos de experiência em implementação e arquitetura de dados para grandes operações digitais, incluindo um e-commerce com 70 milhões de visitantes por mês. Atuo de ponta a ponta, do dataLayer e da governança de dados à atribuição first-party e à mensuração, junto com Marketing, Engenharia e SEO.</p>
   <h2>Resultados de destaque</h2>
@@ -331,12 +318,13 @@ const EN={
  "Trajetória": "Experience",
  "Contato": "Contact",
  "<b>Gabriel Budnik</b><br>Analista de Web Analytics e mensuração": "<b>Gabriel Budnik</b><br>Web Analytics and measurement analyst",
+ "4 anos cuidando dos dados de grandes operações digitais": "4 years looking after the data of large digital operations",
+ "Implemento e audito a medição de ponta a ponta, do dataLayer ao dashboard, com GA4, GTM Web e Server-Side e BigQuery. Passei pela Uncover, pelo Magalu e pela i-Cherry/WPP, onde atendi a Hering.": "I implement and audit measurement end to end, from dataLayer to dashboard, with GA4, web and server-side GTM and BigQuery. I have worked at Uncover, Magalu and i-Cherry/WPP, where I served Hering.",
  "Falar comigo": "Get in touch",
  "Ver os cases": "See case studies",
  "Ver currículo": "View résumé",
  "Antes": "Before",
  "Depois": "After",
- "Itens no carrinho. De 9 itens em diante, o dataLayer descartava o pedido. A altura mostra o tamanho do carrinho, não o volume de pedidos.": "Items in the cart. From 9 items up, the dataLayer dropped the order. Height shows cart size, not order volume.",
  "O que os dados mostraram e o que mudou": "What the data showed and what changed",
  "A origem se perdia na coleta, não na mídia": "The source was lost in collection, not in media",
  "<em>−2 milhões</em>": "<em>−2 million</em>",
@@ -405,6 +393,7 @@ const EN={
  "Seus números não batem? Vamos conversar": "Numbers not adding up? Let’s talk",
  "Ver LinkedIn": "View LinkedIn",
  "Copiar e-mail": "Copy email",
+ "Brasil": "Brazil",
  "Gabriel Budnik, Paraná, Brasil": "Gabriel Budnik, Paraná, Brazil",
  "Voltar ao portfólio": "Back to portfolio",
  "Baixar PDF": "Download PDF",
@@ -426,8 +415,6 @@ const EN={
  "Formação e idiomas": "Education and languages",
  "Bacharelado em Engenharia de Software, UniCesumar, 2021 – 2025": "Bachelor’s degree in Software Engineering, UniCesumar, 2021 – 2025",
  "Português nativo, inglês intermediário": "Native Portuguese, intermediate English",
- "Depois da correção: carrinhos de qualquer tamanho são medidos.": "After the fix: carts of any size are measured.",
- "Antes da correção: a partir de 9 itens, o pedido sumia dos dados.": "Before the fix: from 9 items up, the order vanished from the data.",
  "O fluxo começa em": "The flow starts at",
  "Próximo no fluxo:": "Next in the flow:",
  "Fim do fluxo.": "End of the flow.",
@@ -435,12 +422,8 @@ const EN={
  "E-mail copiado": "Email copied",
  "E-mail selecionado": "Email selected",
  "Seções": "Sections",
- "Comparar antes e depois da correção": "Compare before and after the fix",
- "Pedidos de 1 a 16 itens; os de 9 ou mais não eram registrados antes da correção": "Orders of 1 to 16 items; those with 9 or more were not recorded before the fix",
  "Eventos registrados no dataLayer": "Events recorded in the dataLayer",
  "Gabriel Budnik sorrindo, de óculos e camisa preta": "Gabriel Budnik smiling, wearing glasses and a black shirt",
- "Encontrei 10 mil pedidos por mês que o analytics não via": "I found 10,000 orders a month that analytics couldn’t see",
- "Foi no Magalu, com 70 milhões de visitantes por mês. Há 4 anos cuido para que os dados de grandes operações digitais estejam completos e sirvam para decidir. Também atendi a Hering pela WPP e passei pela Uncover.": "It happened at Magalu, a Brazilian e-commerce company with 70 million visitors a month. For 4 years I have worked to keep the data of large digital operations complete and useful for decisions. I also served Hering at WPP and worked at Uncover.",
  "30% → <em>&lt;10%</em>": "30% → <em>&lt;10%</em>",
  "Na Hering, as compras sem origem (“not set”) caíram com GTM Server-Side em domínio próprio e Measurement Protocol.": "At Hering, purchases with no source (“not set”) dropped with server-side GTM on the brand’s own domain and Measurement Protocol.",
  "No Magalu, esse era o volume mensal de eventos no GA4 que só pesava no orçamento. Eles foram removidos.": "At Magalu, that was the monthly volume of GA4 events that only weighed on the budget. They were removed.",
@@ -507,7 +490,7 @@ let lang='pt';
 const T=s=>lang==='en'?EN[s]??s:s;
 const key=s=>s.replace(/\s+/g,' ').trim();
 const texts=[...document.querySelectorAll('h1,h2,h3,p,dt,dd,li,nav a,.btn,button,.job span,[data-t]')]
-  .filter(e=>!e.matches('#lang,#msg,#res,#mail,#cs,#ca,[data-keep]')).map(e=>[e,key(e.innerHTML)]);
+  .filter(e=>!e.matches('#lang,#res,#mail,#cs,#ca,[data-keep]')).map(e=>[e,key(e.innerHTML)]);
 const attrs=[...document.querySelectorAll('[aria-label],img[alt]')].map(e=>{const a=e.alt?'alt':'aria-label';return[e,a,e.getAttribute(a)]});
 const dl=window.dataLayer;
 // O GTM guarda o último valor de cada chave: sem limpar, um evento herdaria parâmetros do anterior
@@ -522,17 +505,10 @@ const track=(event,params={},text)=>{
 // Cliques usam o evento recomendado do GA4 (menos a troca de idioma, language_change): só mudam os valores de content_type e content_id
 const select=(content_type,content_id)=>track('select_content',{content_type,content_id});
 
-$('stairs').innerHTML=Array.from({length:16},(_,i)=>`<li class="${i>7?'big':''}"><i style="--n:${i+1}"></i><span>${i+1}</span></li>`).join('');
-const show=after=>{
-  $('stairs').classList.toggle('before',!after);
-  $('b0').setAttribute('aria-pressed',!after);$('b1').setAttribute('aria-pressed',after);
-  $('msg').textContent=T(after?'Depois da correção: carrinhos de qualquer tamanho são medidos.':'Antes da correção: a partir de 9 itens, o pedido sumia dos dados.');
-};
-$('b0').onclick=()=>{show(false);select('comparativo','antes')};
-$('b1').onclick=()=>{show(true);select('comparativo','depois')};
 
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>select('menu',a.hash.slice(1))));
 $('linkedin').addEventListener('click',()=>track('generate_lead',{method:'linkedin'}));
+$('tel').addEventListener('click',()=>track('generate_lead',{method:'telefone'}));
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('mail').textContent);$('copy').textContent=T('E-mail copiado');track('generate_lead',{method:'email'})}
   catch{getSelection().selectAllChildren($('mail'));$('copy').textContent=T('E-mail selecionado')}
@@ -568,7 +544,7 @@ const setLang=l=>{
   texts.forEach(([e,k])=>e.innerHTML=T(k));attrs.forEach(([e,a,k])=>e.setAttribute(a,T(k)));
   $('lang').textContent=l==='en'?'Português':'English';$('lang').lang=l==='en'?'pt-BR':'en';
   $('pdf').href=l==='en'?'Gabriel-Budnik-CV-EN.pdf':'Gabriel-Budnik-CV.pdf';
-  show($('b1').getAttribute('aria-pressed')==='true');paint();
+  paint();
   if(at<0)$('json').textContent=T('Clique em uma etapa para ver o evento.');
   try{localStorage.setItem('lang',l)}catch{}
 };
