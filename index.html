@@ -219,7 +219,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}footer .in{di
       <h3>Evento gerado</h3>
       <pre id="json" tabindex="0">Finalize um pedido para ver o evento.</pre>
       <h3>dataLayer desta página, ao vivo</h3>
-      <p>Seções vistas e cliques também viram eventos. Eles só vão para o meu GA4 se você aceitar a medição. O pedido da demo nunca é enviado como compra.</p>
+      <p>Os cliques também viram eventos. Eles só vão para o meu GA4 se você aceitar a medição. O pedido da demo nunca é enviado como compra.</p>
       <ol id="log" tabindex="0" aria-label="Eventos registrados no dataLayer"></ol>
     </div>
   </div>
@@ -354,7 +354,7 @@ const EN={
  "Pedidos no analytics": "Orders in analytics",
  "Evento gerado": "Event generated",
  "dataLayer desta página, ao vivo": "This page’s dataLayer, live",
- "Seções vistas e cliques também viram eventos. Eles só vão para o meu GA4 se você aceitar a medição. O pedido da demo nunca é enviado como compra.": "Sections viewed and clicks also become events. They only go to my GA4 if you accept measurement. The demo order is never sent as a purchase.",
+ "Os cliques também viram eventos. Eles só vão para o meu GA4 se você aceitar a medição. O pedido da demo nunca é enviado como compra.": "Clicks also become events. They only go to my GA4 if you accept measurement. The demo order is never sent as a purchase.",
  "Preferências de medição": "Measurement preferences",
  "Posso medir sua visita?": "May I measure your visit?",
  "Uso o Google Analytics, com cookies e sem anúncios, para saber o que é útil aqui. Você pode mudar de ideia no rodapé.": "I use Google Analytics, with cookies and no ads, to learn what is useful here. You can change your mind in the footer.",
@@ -501,7 +501,7 @@ const texts=[...document.querySelectorAll('h1,h2,h3,p,dt,dd,li,nav a,.btn,button
 const attrs=[...document.querySelectorAll('[aria-label],img[alt]')].map(e=>{const a=e.alt?'alt':'aria-label';return[e,a,e.getAttribute(a)]});
 const dl=window.dataLayer;
 // O GTM guarda o último valor de cada chave: sem limpar, um evento herdaria parâmetros do anterior
-const clean=Object.fromEntries(['section','content_type','content_id','method','file_name'].map(k=>[k,undefined]));
+const clean=Object.fromEntries(['content_type','content_id','method','file_name','language'].map(k=>[k,undefined]));
 const track=(event,params={},text)=>{
   dl.push({...clean,event,...params});
   const li=document.createElement('li'),b=document.createElement('b');
@@ -509,7 +509,7 @@ const track=(event,params={},text)=>{
   li.append(b,' '+(text??Object.entries(params).map(([k,v])=>k+': '+v).join(', ')));
   $('log').prepend(li);
 };
-// Cliques usam o evento recomendado do GA4: só mudam os valores de content_type e content_id
+// Cliques usam o evento recomendado do GA4 (menos a troca de idioma, language_change): só mudam os valores de content_type e content_id
 const select=(content_type,content_id)=>track('select_content',{content_type,content_id});
 
 $('stairs').innerHTML=Array.from({length:16},(_,i)=>`<li class="${i>7?'big':''}"><i style="--n:${i+1}"></i><span>${i+1}</span></li>`).join('');
@@ -573,7 +573,7 @@ const route=()=>{
 $('pdf').hidden=self!==top; // o download só funciona no site hospedado
 $('pdf').addEventListener('click',()=>track('file_download',{file_name:$('pdf').getAttribute('href')}));
 $('lang').onclick=()=>{
-  setLang(lang==='en'?'pt':'en');select('idioma',lang);
+  setLang(lang==='en'?'pt':'en');track('language_change',{language:lang});
   if(/^(en|pt|cv-en)$/.test(location.hash.slice(1)))location.hash=$('cvview').hidden?'inicio':'cv';
 };
 // Medição e consentimento: sem aceite, nenhum script do Google é carregado
@@ -602,10 +602,6 @@ let saved;try{saved=localStorage.getItem('lang')}catch{}
 if(saved==='en')setLang('en');
 addEventListener('hashchange',route);route();
 
-const seen=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting){seen.unobserve(e.target);track('view_section',{section:e.target.id})}
-}),{rootMargin:'-35% 0px -35% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>seen.observe(s));
 }
 </script>
 </body>
