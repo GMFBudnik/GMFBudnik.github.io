@@ -501,7 +501,7 @@ const texts=[...document.querySelectorAll('h1,h2,h3,p,dt,dd,li,nav a,.btn,button
 const attrs=[...document.querySelectorAll('[aria-label],img[alt]')].map(e=>{const a=e.alt?'alt':'aria-label';return[e,a,e.getAttribute(a)]});
 const dl=window.dataLayer;
 // O GTM guarda o último valor de cada chave: sem limpar, um evento herdaria parâmetros do anterior
-const clean=Object.fromEntries(['section','link','cta','state','method','file_name','language'].map(k=>[k,undefined]));
+const clean=Object.fromEntries(['section','content_type','content_id','method','file_name'].map(k=>[k,undefined]));
 const track=(event,params={},text)=>{
   dl.push({...clean,event,...params});
   const li=document.createElement('li'),b=document.createElement('b');
@@ -509,6 +509,8 @@ const track=(event,params={},text)=>{
   li.append(b,' '+(text??Object.entries(params).map(([k,v])=>k+': '+v).join(', ')));
   $('log').prepend(li);
 };
+// Cliques usam o evento recomendado do GA4: só mudam os valores de content_type e content_id
+const select=(content_type,content_id)=>track('select_content',{content_type,content_id});
 
 $('stairs').innerHTML=Array.from({length:16},(_,i)=>`<li class="${i>7?'big':''}"><i style="--n:${i+1}"></i><span>${i+1}</span></li>`).join('');
 const show=after=>{
@@ -516,17 +518,17 @@ const show=after=>{
   $('b0').setAttribute('aria-pressed',!after);$('b1').setAttribute('aria-pressed',after);
   $('msg').textContent=T(after?'Depois da correção: carrinhos de qualquer tamanho são medidos.':'Antes da correção: a partir de 9 itens, o pedido sumia dos dados.');
 };
-$('b0').onclick=()=>{show(false);track('compare_case',{state:'antes'})};
-$('b1').onclick=()=>{show(true);track('compare_case',{state:'depois'})};
+$('b0').onclick=()=>{show(false);select('comparativo','antes')};
+$('b1').onclick=()=>{show(true);select('comparativo','depois')};
 
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>track('nav_click',{link:a.hash.slice(1)})));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>select('menu',a.hash.slice(1))));
 $('linkedin').addEventListener('click',()=>track('generate_lead',{method:'linkedin'}));
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('mail').textContent);$('copy').textContent=T('E-mail copiado');track('generate_lead',{method:'email'})}
   catch{getSelection().selectAllChildren($('mail'));$('copy').textContent=T('E-mail selecionado')}
 };
 
-document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()=>track('cta_click',{cta:a.dataset.cta})));
+document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()=>select('cta',a.dataset.cta)));
 
 // Demo: com limite, o purchase de carrinhos com 9+ itens não chega ao dataLayer
 let limit=true,store=0,seenBy=0;
@@ -571,7 +573,7 @@ const route=()=>{
 $('pdf').hidden=self!==top; // o download só funciona no site hospedado
 $('pdf').addEventListener('click',()=>track('file_download',{file_name:$('pdf').getAttribute('href')}));
 $('lang').onclick=()=>{
-  setLang(lang==='en'?'pt':'en');track('language_change',{language:lang});
+  setLang(lang==='en'?'pt':'en');select('idioma',lang);
   if(/^(en|pt|cv-en)$/.test(location.hash.slice(1)))location.hash=$('cvview').hidden?'inicio':'cv';
 };
 // Medição e consentimento: sem aceite, nenhum script do Google é carregado
